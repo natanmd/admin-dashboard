@@ -1,4 +1,84 @@
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+
+    display: grid;
+    grid-template: minmax(200px, 1fr) minmax(800px, 4fr)/ minmax(150px, 1fr) minmax(800px, 5fr);
+}
+
+/* ------------------- */
+/* HEADER SUBSEC */
+/* ------------------- */
+
+.header {
+    grid-area: 1 / 2 / 2 / 3;
+    background-color: purple;
+
+    display: grid;
+    grid-template: 1fr 1fr / 1fr;
+}
+
+.container-upper {
+    display: grid;
+    grid-template: 1fr / 8fr 1fr 1fr 3fr;
+    align-items: center;
+}
+
+.container-upper .search-bar {
+    grid-column: 1 / 2;
+}
+
+/* .container-upper .search-bar::before { */
+    /* content: "mag glass "; */
+/* } */
+
+.container-lower {
+    display: grid;
+    grid-template: 1fr / 50% 1fr 1fr 1fr;
+
+    align-items: center;
+}
+
+/* ------------------- */
+/* SIDEBAR SUBSEC */
+/* ------------------- */
+
+.sidebar {
+    grid-area: 1 / 1 / 3 / 2;
+    background-color: blue;
+    color: white;
+
+    display: grid;
+    grid-template-rows: 2fr repeat(6, 1fr) 3fr repeat(3, 1fr) 40%;
+    justify-content: center;
+}
+
+.sidebar > .title {
+    font-size: 2em;
+    align-self: start;
+}
+
+.nav-button {
+    font-size: 1.2em;
+    align-self: center;
+}
+
+/* .nav-button::before { */
+    /* content: "asda"; */
+    /* background-image: linear-gradient(90deg, cyan, red); */
+/* } */
+
+
+/* ------------------- */
+/* MAIN CONTENT SUBSEC */
+/* ------------------- */
+.main-content {
+    grid-area: 2 / 2 / 3 / 3;
+
+    background-color: green;
 }
