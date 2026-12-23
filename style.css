@@ -81,4 +81,30 @@ body {
     grid-area: 2 / 2 / 3 / 3;
 
     background-color: green;
+    display: grid;
+    grid-template: repeat(6, 1fr) / repeat(3, 1fr);
+    padding-bottom: 40px;
+}
+
+.user-projects {
+    grid-area: 1 / 1 / -1 / 3;
+    background-color: yellow;
+}
+
+.container-interactions {
+    grid-area: 1 / 3 / -1 / -1;
+    
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+}
+
+.user-announcements {
+    /* grid-area: 1 / 3 / 3 / 4; */
+    background-color: red;
+}
+
+.user-trending {
+    /* grid-area: 4 / 3 / -1 / 4; */
+    background-color: aqua;
 }
