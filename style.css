@@ -9,6 +9,7 @@ body {
 
     display: grid;
     grid-template: minmax(200px, 1fr) minmax(800px, 4fr)/ minmax(150px, 1fr) minmax(800px, 5fr);
+    /* grid-template: 1fr 4fr / 1fr 5fr; */
 }
 
 /* ------------------- */
@@ -21,16 +22,27 @@ body {
 
     display: grid;
     grid-template: 1fr 1fr / 1fr;
+    padding-left: 2rem;
+    padding-right: 2rem;
 }
 
 .container-upper {
     display: grid;
-    grid-template: 1fr / 8fr 1fr 1fr 3fr;
+    grid-template: 1fr / 0.5fr 8fr 2fr 1fr 1fr;
     align-items: center;
+    justify-items: end;
+    gap: 15px;
+}
+
+.mag {
+    grid-area: 1 / 1 / span 1 / span 1;
 }
 
 .container-upper .search-bar {
-    grid-column: 1 / 2;
+    grid-column: 2 / span 1;
+    justify-self: start;
+    width: 80%;
+    height: 30%;
 }
 
 /* .container-upper .search-bar::before { */
@@ -39,8 +51,8 @@ body {
 
 .container-lower {
     display: grid;
-    grid-template: 1fr / 50% 1fr 1fr 1fr;
-
+    grid-template: 1fr / 0.5fr 50% 1fr 1fr 1fr;
+    gap: 15px;
     align-items: center;
 }
 
@@ -83,12 +95,31 @@ body {
     background-color: green;
     display: grid;
     grid-template: repeat(6, 1fr) / repeat(3, 1fr);
-    padding-bottom: 40px;
+    gap: 1rem;
+
+    padding: 10px 20px 40px 10px;
 }
 
 .user-projects {
     grid-area: 1 / 1 / -1 / 3;
-    background-color: yellow;
+}
+
+.user-projects,
+.user-announcements,
+.user-trending {
+    background-color: white;
+    display: grid;
+    gap: 10px;
+    grid-template-rows: minmax(50px, 5%) 1fr;;
+}
+
+.user-projects > .title {
+    align-self: end;
+}
+
+.container-projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 }
 
 .container-interactions {
@@ -99,12 +130,17 @@ body {
     gap: 20px;
 }
 
-.user-announcements {
-    /* grid-area: 1 / 3 / 3 / 4; */
-    background-color: red;
+.user-announcements > .title {
+    align-self: end;
 }
 
-.user-trending {
-    /* grid-area: 4 / 3 / -1 / 4; */
-    background-color: aqua;
+.container-news, 
+.container-trends {
+    display: grid;
+    /* align-items: center; */
+    gap: 2px;
+}
+
+.user-trending > .title {
+    align-self: end;
 }
